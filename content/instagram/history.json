@@ -11,6 +11,12 @@
       "type": "localidade",
       "slug": "conceicao-de-salinas",
       "image": "content/instagram/2026-11-20-localidade-conceicao-de-salinas.jpg"
+    },
+    {
+      "date": "2026-11-23",
+      "type": "servico",
+      "slug": "pets",
+      "image": "content/instagram/2026-11-23-servico-pets.jpg"
     }
   ]
 }
