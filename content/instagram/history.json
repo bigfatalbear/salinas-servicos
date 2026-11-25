@@ -17,6 +17,12 @@
       "type": "servico",
       "slug": "pets",
       "image": "content/instagram/2026-11-23-servico-pets.jpg"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "dica",
+      "slug": "divulgue-seu-servico",
+      "image": "content/instagram/2026-11-25-dica-divulgue-seu-servico.jpg"
     }
   ]
 }
