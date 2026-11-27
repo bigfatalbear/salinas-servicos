@@ -23,6 +23,12 @@
       "type": "dica",
       "slug": "divulgue-seu-servico",
       "image": "content/instagram/2026-11-25-dica-divulgue-seu-servico.jpg"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "servico",
+      "slug": "pedreiro",
+      "image": "content/instagram/2026-11-27-servico-pedreiro.jpg"
     }
   ]
 }
