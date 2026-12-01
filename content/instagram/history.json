@@ -29,6 +29,12 @@
       "type": "servico",
       "slug": "pedreiro",
       "image": "content/instagram/2026-11-27-servico-pedreiro.jpg"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "servico",
+      "slug": "mercados-e-mercearias",
+      "image": "content/instagram/2026-12-01-servico-mercados-e-mercearias.jpg"
     }
   ]
 }
