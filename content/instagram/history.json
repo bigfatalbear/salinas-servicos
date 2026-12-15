@@ -65,6 +65,12 @@
       "type": "convite",
       "slug": "manicure",
       "image": "content/instagram/2026-12-12-convite-manicure.jpg"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "dica",
+      "slug": "divulgue-seu-servico",
+      "image": "content/instagram/2026-12-15-dica-divulgue-seu-servico.jpg"
     }
   ]
 }
