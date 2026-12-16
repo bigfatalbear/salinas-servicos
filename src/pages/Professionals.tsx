@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Filter, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react'
-import { CITY_NAME } from '../config'
+import { CITY_NAME, CONTACT_WHATSAPP_DISPLAY, CONTACT_WHATSAPP_URL } from '../config'
 import { LOCALITIES } from '../data/site'
 import { professionalSearchScore } from '../lib/search'
 import { fetchCategories, fetchProfessionals } from '../lib/store'
 import { useSeo } from '../lib/seo'
 import type { Category, Professional } from '../lib/types'
 import { cn } from '../lib/utils'
+import { EmptyProfessionals } from '../components/EmptyProfessionals'
 import { EmptyState } from '../components/EmptyState'
 import { CardSkeleton } from '../components/Loading'
 import { PageHeader } from '../components/PageHeader'
@@ -268,15 +269,27 @@ export function Professionals() {
               <ProfessionalCard key={professional.id} professional={professional} />
             ))}
           </div>
+        ) : professionals.length === 0 ? (
+          <EmptyProfessionals />
         ) : (
           <EmptyState
             icon={Search}
             title="Nenhum profissional encontrado"
             description="Tente um sinônimo (unha, cftv, mudança, faxina), outro bairro ou remova os filtros para ver todos os perfis."
             action={
-              <button type="button" onClick={clearFilters} className="btn btn-primary">
-                Limpar filtros
-              </button>
+              <div className="flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={clearFilters} className="btn btn-primary">
+                  Limpar filtros
+                </button>
+                <a
+                  href={CONTACT_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-soft"
+                >
+                  Pedir ajuda no WhatsApp {CONTACT_WHATSAPP_DISPLAY}
+                </a>
+              </div>
             }
           />
         )}

@@ -15,14 +15,15 @@ export function PollCard() {
     () => (localStorage.getItem(POLL_VOTED_KEY) as PollOption | null) ?? null,
   )
   const [busy, setBusy] = useState(false)
+  const [unavailable, setUnavailable] = useState(false)
 
   useEffect(() => {
     fetchPollResults()
       .then(setResults)
-      .catch(() => setResults({ yes: 0, no: 0, maybe: 0 }))
+      .catch(() => setUnavailable(true))
   }, [])
 
-  if (loading || !flags.poll_enabled) return null
+  if (loading || !flags.poll_enabled || unavailable) return null
 
   const total = results ? results.yes + results.no + results.maybe : 0
 

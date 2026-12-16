@@ -12,7 +12,14 @@ import {
   ThumbsUp,
   UserRound,
 } from 'lucide-react'
-import { APP_NAME, CITY_NAME, SITE_URL, WHATSAPP_MESSAGE } from '../config'
+import {
+  APP_NAME,
+  CITY_NAME,
+  CONTACT_WHATSAPP_DISPLAY,
+  CONTACT_WHATSAPP_URL,
+  SITE_URL,
+  WHATSAPP_MESSAGE,
+} from '../config'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import {
@@ -148,9 +155,19 @@ export function ProfessionalDetail() {
           title="Perfil não encontrado"
           description="Este profissional pode ter sido removido ou desativado. Veja outros perfis disponíveis."
           action={
-            <Link to="/profissionais" className="btn btn-primary">
-              Ver profissionais
-            </Link>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Link to="/profissionais" className="btn btn-primary">
+                Ver profissionais
+              </Link>
+              <a
+                href={CONTACT_WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-soft"
+              >
+                WhatsApp {CONTACT_WHATSAPP_DISPLAY}
+              </a>
+            </div>
           }
         />
       </div>

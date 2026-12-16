@@ -12,7 +12,7 @@ import {
   Store,
   Users,
 } from 'lucide-react'
-import { APP_NAME, CITY, CITY_NAME, SHARE_INVITE } from '../config'
+import { APP_NAME, CITY, CITY_NAME, CONTACT_WHATSAPP_DISPLAY, CONTACT_WHATSAPP_URL, SHARE_INVITE } from '../config'
 import {
   BUSINESS_CATEGORIES,
   LOCALITIES,
@@ -24,6 +24,7 @@ import { useSeo } from '../lib/seo'
 import { useToast } from '../context/ToastContext'
 import type { Category, Professional } from '../lib/types'
 import { CategoryCard } from '../components/CategoryCard'
+import { EmptyProfessionals } from '../components/EmptyProfessionals'
 import { HowItWorks } from '../components/HowItWorks'
 import { Loading } from '../components/Loading'
 import { MapPreview } from '../components/MapPreview'
@@ -379,9 +380,8 @@ export function Home() {
             ))}
           </div>
         ) : (
-          <div className="card mt-7 p-8 text-center text-sm text-muted">
-            Os destaques do mês ainda estão sendo escolhidos. Enquanto isso, veja todos os
-            profissionais cadastrados.
+          <div className="mt-7">
+            <EmptyProfessionals />
           </div>
         )}
       </section>
@@ -505,11 +505,18 @@ export function Home() {
         />
         {loading ? (
           <Loading label="Carregando profissionais..." />
-        ) : (
+        ) : professionals.length ? (
           <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {professionals.slice(0, 4).map((professional) => (
               <ProfessionalCard key={professional.id} professional={professional} />
             ))}
+          </div>
+        ) : (
+          <div className="mt-7">
+            <EmptyProfessionals
+              title="Seja a primeira pessoa da rede"
+              description="Os perfis estão sendo atualizados. Cadastre seu serviço gratuitamente ou fale com a gente no WhatsApp para anunciar e para encontrar quem atende em Salinas."
+            />
           </div>
         )}
       </section>
@@ -582,7 +589,22 @@ export function Home() {
 
       <p className="container-wide mt-8 flex items-center justify-center gap-1.5 text-center text-xs text-muted">
         <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-        {professionals.length} perfis carregados nesta visita.
+        {professionals.length ? (
+          <>{professionals.length} perfis carregados nesta visita.</>
+        ) : (
+          <>
+            Perfis em atualização. Fale com a gente no{' '}
+            <a
+              href={CONTACT_WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="font-bold text-ocean underline-offset-2 hover:underline"
+            >
+              WhatsApp {CONTACT_WHATSAPP_DISPLAY}
+            </a>
+            .
+          </>
+        )}
       </p>
     </div>
   )

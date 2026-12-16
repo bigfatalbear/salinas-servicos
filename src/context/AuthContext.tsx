@@ -46,23 +46,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
 
   const loadProfile = useCallback(async (nextUser: User) => {
-    const [nextRole, nextProfessional] = await Promise.all([
-      fetchUserRole(nextUser.id),
-      fetchMyProfessional(nextUser.id),
-    ])
-    setRole(nextRole)
-    setProfessional(nextProfessional)
+    try {
+      const [nextRole, nextProfessional] = await Promise.all([
+        fetchUserRole(nextUser.id),
+        fetchMyProfessional(nextUser.id),
+      ])
+      setRole(nextRole)
+      setProfessional(nextProfessional)
+    } catch {
+      // Banco indisponível: mantém a sessão sem papel/perfil em vez de travar.
+      setRole('professional')
+      setProfessional(null)
+    }
   }, [])
 
   useEffect(() => {
     let active = true
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (!active) return
-      const sessionUser = data.session?.user ?? null
-      setUser(sessionUser)
-      if (sessionUser) await loadProfile(sessionUser)
-      if (active) setLoading(false)
-    })
+    supabase.auth
+      .getSession()
+      .then(async ({ data }) => {
+        if (!active) return
+        const sessionUser = data.session?.user ?? null
+        setUser(sessionUser)
+        if (sessionUser) await loadProfile(sessionUser)
+      })
+      .catch(() => {
+        if (active) setUser(null)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
 
     const { data: subscription } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'PASSWORD_RECOVERY') {

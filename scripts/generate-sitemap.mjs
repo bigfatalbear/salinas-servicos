@@ -15,6 +15,34 @@ const LOCALITY_SLUGS = [
   'barra-do-paraguacu',
 ]
 
+// Mantenha em sincronia com src/data/fallbackContent.ts (categorias do seed).
+// Usado quando o Supabase está indisponível no build, para não perder as
+// rotas /servicos/* do sitemap e das páginas estáticas.
+const FALLBACK_CATEGORY_SLUGS = [
+  'eletricista',
+  'manicure',
+  'frete',
+  'pedreiro',
+  'pintor',
+  'salao-de-beleza',
+  'mecanico',
+  'diarista',
+  'cozinheira',
+  'fotografo',
+  'passeios',
+  'mercados-e-mercearias',
+  'depositos-de-bebidas',
+  'materiais-de-construcao',
+  'venda-de-mariscos-e-peixes',
+  'taxi-e-transporte',
+  'servicos-de-tecnologia',
+  'locacao-de-espacos-para-festas',
+  'costureiras-modas-e-confeccoes',
+  'locucoes-e-divulgacoes',
+  'pets',
+  'outros-servicos',
+]
+
 const STATIC_PATHS = [
   { path: '/', priority: '1.0', changefreq: 'daily' },
   { path: '/categorias', priority: '0.9', changefreq: 'weekly' },
@@ -46,6 +74,7 @@ async function fetchRows(table, select) {
   try {
     const response = await fetch(`${url}/rest/v1/${table}?select=${select}`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
+      signal: AbortSignal.timeout(8000),
     })
     if (!response.ok) {
       console.warn(`[sitemap] ${table}: HTTP ${response.status}`)
@@ -88,7 +117,10 @@ async function main() {
     fetchRows('professionals', 'id,updated_at,is_active'),
   ])
 
-  const activeCategories = categories.filter((item) => item.active && item.slug)
+  const remoteCategories = categories.filter((item) => item.active && item.slug)
+  const activeCategories = remoteCategories.length
+    ? remoteCategories
+    : FALLBACK_CATEGORY_SLUGS.map((slug) => ({ slug, active: true }))
   const activeProfessionals = professionals.filter((item) => item.is_active && item.id)
 
   const today = new Date().toISOString().slice(0, 10)
@@ -115,6 +147,23 @@ async function main() {
     urls.push(entry(`${baseUrl}/localidades/${locality}`, { priority: '0.7' }))
   }
 
+  // Banco indisponível no build: preserva as URLs de perfis já publicadas
+  // no sitemap atual, em vez de apagá-las do índice.
+  let preservedProfessionalIds = []
+  if (!activeProfessionals.length) {
+    try {
+      const existing = await readFile(path.join(root, 'public', 'sitemap.xml'), 'utf8')
+      preservedProfessionalIds = [
+        ...existing.matchAll(/\/profissionais\/([0-9a-f-]{36})</g),
+      ].map((match) => match[1])
+    } catch {
+      preservedProfessionalIds = []
+    }
+  }
+  for (const id of preservedProfessionalIds) {
+    urls.push(entry(`${baseUrl}/profissionais/${id}`, { priority: '0.6' }))
+  }
+
   for (const professional of activeProfessionals) {
     urls.push(
       entry(`${baseUrl}/profissionais/${professional.id}`, {
@@ -128,7 +177,7 @@ async function main() {
 
   await writeFile(path.join(root, 'public', 'sitemap.xml'), xml, 'utf8')
   console.log(
-    `[sitemap] ${urls.length} URLs (${activeCategories.length} categorias, ${activeProfessionals.length} perfis)`,
+    `[sitemap] ${urls.length} URLs (${activeCategories.length} categorias, ${activeProfessionals.length} perfis, ${preservedProfessionalIds.length} preservados)`,
   )
 }
 

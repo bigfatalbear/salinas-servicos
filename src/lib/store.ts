@@ -1,4 +1,5 @@
-import { supabase } from './supabase'
+import { FALLBACK_CATEGORIES, FALLBACK_PROFESSIONALS } from '../data/fallbackContent'
+import { isSupabaseConfigured, supabase } from './supabase'
 import type {
   Category,
   FeatureFlag,
@@ -19,11 +20,62 @@ function unwrap<T>(data: T | null, error: { message: string } | null): T {
   return data as T
 }
 
+/**
+ * Leituras públicas nunca quebram sem o Supabase (projeto pausado, sem rede
+ * ou build sem VITE_SUPABASE_*): caem para o conteúdo local versionado em
+ * `src/data/fallbackContent.ts`. Leituras administrativas
+ * (`includeInactive`) continuam remotas e propagam o erro, para o painel
+ * não editar dados locais fictícios.
+ */
+let localFallbackActive = false
+
+export function isLocalFallbackActive() {
+  return localFallbackActive
+}
+
+const PUBLIC_READ_TIMEOUT_MS = 7000
+
+function withTimeout<T>(promise: PromiseLike<T>): Promise<T> {
+  return Promise.race([
+    Promise.resolve(promise),
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error('Tempo esgotado ao consultar o banco.')), PUBLIC_READ_TIMEOUT_MS),
+    ),
+  ])
+}
+
+function fallbackProfessionals(options?: {
+  featuredOnly?: boolean
+  limit?: number
+}): Professional[] {
+  localFallbackActive = true
+  let result = FALLBACK_PROFESSIONALS.filter((item) => item.is_active)
+  if (options?.featuredOnly) result = result.filter((item) => item.is_featured)
+  if (options?.limit) result = result.slice(0, options.limit)
+  return result
+}
+
 export async function fetchCategories(includeInactive = false): Promise<Category[]> {
   let query = supabase.from('categories').select('*').order('sort_order').order('name')
   if (!includeInactive) query = query.eq('active', true)
-  const { data, error } = await query
-  return unwrap(data, error) ?? []
+  if (includeInactive) {
+    const { data, error } = await query
+    return unwrap(data, error) ?? []
+  }
+  if (!isSupabaseConfigured) {
+    localFallbackActive = true
+    return FALLBACK_CATEGORIES
+  }
+  try {
+    const { data, error } = await withTimeout(query)
+    const rows = (unwrap(data, error) ?? []) as Category[]
+    if (rows.length) return rows
+    localFallbackActive = true
+    return FALLBACK_CATEGORIES
+  } catch {
+    localFallbackActive = true
+    return FALLBACK_CATEGORIES
+  }
 }
 
 export async function fetchProfessionals(options?: {
@@ -43,36 +95,72 @@ export async function fetchProfessionals(options?: {
   if (options?.featuredOnly) query = query.eq('is_featured', true).eq('is_active', true)
   if (options?.limit) query = query.limit(options.limit)
 
-  const { data, error } = await query
-  return (unwrap(data, error) ?? []) as Professional[]
+  if (options?.includeInactive) {
+    const { data, error } = await query
+    return (unwrap(data, error) ?? []) as Professional[]
+  }
+  if (!isSupabaseConfigured) return fallbackProfessionals(options)
+  try {
+    const { data, error } = await withTimeout(query)
+    return (unwrap(data, error) ?? []) as Professional[]
+  } catch {
+    return fallbackProfessionals(options)
+  }
 }
 
 export async function fetchProfessional(id: string): Promise<Professional | null> {
-  const { data, error } = await supabase
-    .from('professionals')
-    .select(professionalSelect)
-    .eq('id', id)
-    .maybeSingle()
-  return unwrap(data, error) as Professional | null
+  const local = FALLBACK_PROFESSIONALS.find((item) => item.id === id) ?? null
+  if (!isSupabaseConfigured) {
+    localFallbackActive = true
+    return local
+  }
+  try {
+    const { data, error } = await withTimeout(
+      supabase.from('professionals').select(professionalSelect).eq('id', id).maybeSingle(),
+    )
+    return (unwrap(data, error) as Professional | null) ?? local
+  } catch {
+    localFallbackActive = true
+    return local
+  }
 }
 
 export async function fetchProfessionalsByIds(ids: string[]): Promise<Professional[]> {
   if (!ids.length) return []
-  const { data, error } = await supabase
-    .from('professionals')
-    .select(professionalSelect)
-    .in('id', ids)
-    .eq('is_active', true)
-  return (unwrap(data, error) ?? []) as Professional[]
+  const local = FALLBACK_PROFESSIONALS.filter((item) => ids.includes(item.id))
+  if (!isSupabaseConfigured) {
+    localFallbackActive = true
+    return local
+  }
+  try {
+    const { data, error } = await withTimeout(
+      supabase
+        .from('professionals')
+        .select(professionalSelect)
+        .in('id', ids)
+        .eq('is_active', true),
+    )
+    return (unwrap(data, error) ?? []) as Professional[]
+  } catch {
+    localFallbackActive = true
+    return local
+  }
 }
 
 export async function fetchMyProfessional(userId: string): Promise<Professional | null> {
-  const { data, error } = await supabase
-    .from('professionals')
-    .select(professionalSelect)
-    .eq('user_id', userId)
-    .maybeSingle()
-  return unwrap(data, error) as Professional | null
+  try {
+    const { data, error } = await withTimeout(
+      supabase
+        .from('professionals')
+        .select(professionalSelect)
+        .eq('user_id', userId)
+        .maybeSingle(),
+    )
+    return unwrap(data, error) as Professional | null
+  } catch {
+    // Sem banco, a sessão degrada para "sem perfil carregado" em vez de travar.
+    return null
+  }
 }
 
 export async function updateProfessional(
@@ -146,10 +234,14 @@ export async function removeProfessionalPhoto(userId: string, slot: 1 | 2) {
 }
 
 export async function registerWhatsAppClick(professionalId: string) {
-  const { error } = await supabase.rpc('register_whatsapp_click', {
-    p_professional_id: professionalId,
-  })
-  if (error) console.warn('Falha ao registrar clique:', error.message)
+  try {
+    const { error } = await supabase.rpc('register_whatsapp_click', {
+      p_professional_id: professionalId,
+    })
+    if (error) console.warn('Falha ao registrar clique:', error.message)
+  } catch {
+    // Contador é acessório: nunca bloqueia o contato pelo WhatsApp.
+  }
 }
 
 export async function recommendProfessional(professionalId: string, voterToken: string) {
@@ -157,7 +249,8 @@ export async function recommendProfessional(professionalId: string, voterToken: 
     p_professional_id: professionalId,
     p_voter_token: voterToken,
   })
-  return unwrap(data, error) as { added: boolean; recommendations: number }
+  if (error) throw new Error('Recomendação indisponível no momento. Tente de novo em alguns minutos.')
+  return data as { added: boolean; recommendations: number }
 }
 
 export async function fetchFeatureFlags(): Promise<FeatureFlag[]> {
@@ -194,7 +287,8 @@ export async function votePoll(option: string, voterToken: string) {
     p_option: option,
     p_voter_token: voterToken,
   })
-  return unwrap(data, error) as { added: boolean; results: PollResults }
+  if (error) throw new Error('Enquete indisponível no momento. Tente de novo em alguns minutos.')
+  return data as { added: boolean; results: PollResults }
 }
 
 export async function fetchUserRole(userId: string): Promise<UserRole> {

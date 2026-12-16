@@ -27,7 +27,8 @@ export function FlagsProvider({ children }: { children: ReactNode }) {
       const rows = await fetchFeatureFlags()
       setFlags(flagsToMap(rows))
     } catch {
-      setFlags({ poll_enabled: true, ratings_enabled: false })
+      // Sem banco a enquete não registra voto: melhor ocultar do que quebrar.
+      setFlags({ poll_enabled: false, ratings_enabled: false })
     } finally {
       setLoading(false)
     }

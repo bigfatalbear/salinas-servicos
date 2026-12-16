@@ -7,6 +7,7 @@ import { LOCALITIES } from '../data/site'
 import { fetchCategories, fetchProfessionals } from '../lib/store'
 import type { Category, Professional } from '../lib/types'
 import { breadcrumb, seoUrl, useSeo } from '../lib/seo'
+import { EmptyProfessionals } from '../components/EmptyProfessionals'
 import { EmptyState } from '../components/EmptyState'
 import { Loading } from '../components/Loading'
 import { ProfessionalCard } from '../components/ProfessionalCard'
@@ -258,15 +259,9 @@ export function LocalLanding() {
             ))}
           </div>
         ) : (
-          <EmptyState
-            icon={Search}
+          <EmptyProfessionals
             title={`Ainda não há perfis em ${place}`}
-            description="Se você trabalha nessa área, cadastre seu perfil gratuitamente e seja a primeira pessoa a aparecer nesta busca."
-            action={
-              <Link to="/entrar?modo=cadastro" className="btn btn-primary">
-                Criar meu perfil
-              </Link>
-            }
+            description="Os perfis estão sendo atualizados. Se você trabalha nessa área, cadastre-se gratuitamente e seja a primeira pessoa a aparecer nesta busca, ou fale com a gente no WhatsApp."
           />
         )}
       </section>

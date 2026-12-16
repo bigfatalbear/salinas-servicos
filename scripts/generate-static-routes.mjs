@@ -15,6 +15,34 @@ const LOCALITY_SLUGS = [
   'barra-do-paraguacu',
 ]
 
+// Mantenha em sincronia com src/data/fallbackContent.ts (categorias do seed).
+// Usado quando o Supabase está indisponível no build, para não perder as
+// rotas /servicos/* do sitemap e das páginas estáticas.
+const FALLBACK_CATEGORY_SLUGS = [
+  'eletricista',
+  'manicure',
+  'frete',
+  'pedreiro',
+  'pintor',
+  'salao-de-beleza',
+  'mecanico',
+  'diarista',
+  'cozinheira',
+  'fotografo',
+  'passeios',
+  'mercados-e-mercearias',
+  'depositos-de-bebidas',
+  'materiais-de-construcao',
+  'venda-de-mariscos-e-peixes',
+  'taxi-e-transporte',
+  'servicos-de-tecnologia',
+  'locacao-de-espacos-para-festas',
+  'costureiras-modas-e-confeccoes',
+  'locucoes-e-divulgacoes',
+  'pets',
+  'outros-servicos',
+]
+
 const STATIC_ROUTES = [
   'categorias',
   'profissionais',
@@ -48,6 +76,7 @@ async function fetchRows(table, select) {
   try {
     const response = await fetch(`${url}/rest/v1/${table}?select=${select}`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
+      signal: AbortSignal.timeout(8000),
     })
     if (!response.ok) return []
     return await response.json()
@@ -66,7 +95,10 @@ async function main() {
   ])
 
   const routes = new Set(STATIC_ROUTES)
-  const activeCategories = categories.filter((item) => item.active && item.slug)
+  const remoteCategories = categories.filter((item) => item.active && item.slug)
+  const activeCategories = remoteCategories.length
+    ? remoteCategories
+    : FALLBACK_CATEGORY_SLUGS.map((slug) => ({ slug, active: true }))
 
   for (const locality of LOCALITY_SLUGS) {
     routes.add(`localidades/${locality}`)
@@ -79,8 +111,21 @@ async function main() {
     }
   }
 
-  for (const professional of professionals.filter((item) => item.is_active && item.id)) {
+  const activeProfessionals = professionals.filter((item) => item.is_active && item.id)
+  for (const professional of activeProfessionals) {
     routes.add(`profissionais/${professional.id}`)
+  }
+  // Banco indisponível no build: mantém as páginas estáticas dos perfis já
+  // publicados (ids lidos do sitemap versionado).
+  if (!activeProfessionals.length) {
+    try {
+      const existing = await readFile(path.join(root, 'public', 'sitemap.xml'), 'utf8')
+      for (const match of existing.matchAll(/\/profissionais\/([0-9a-f-]{36})</g)) {
+        routes.add(`profissionais/${match[1]}`)
+      }
+    } catch {
+      // Sem sitemap anterior: segue só com as rotas conhecidas.
+    }
   }
 
   for (const route of routes) {

@@ -30,6 +30,12 @@ export const OFFICIAL_SOURCE = 'https://www.salinasdamargarida.ba.gov.br/site/da
 export const WHATSAPP_MESSAGE =
   'Olá! Encontrei seu perfil no Salinas Serviços e gostaria de saber mais.'
 
+/** Contato direto do Salinas Serviços (cadastro e ajuda para encontrar quem atende). */
+export const CONTACT_WHATSAPP_DISPLAY = '(71) 99938-3974'
+export const CONTACT_WHATSAPP_URL = `https://wa.me/5571999383974?text=${encodeURIComponent(
+  'Olá! Vim pelo Salinas Serviços. Quero anunciar meu serviço ou preciso de ajuda para encontrar um profissional.',
+)}`
+
 export const FAVORITES_KEY = 'ss:favorites'
 export const VOTER_KEY = 'ss:voter-token'
 export const RECOMMENDED_KEY = 'ss:recommended'
