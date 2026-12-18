@@ -77,6 +77,12 @@
       "type": "convite",
       "slug": "salao-de-beleza",
       "image": "content/instagram/2026-12-16-convite-salao-de-beleza.jpg"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "localidade",
+      "slug": "dende",
+      "image": "content/instagram/2026-12-18-localidade-dende.jpg"
     }
   ]
 }
