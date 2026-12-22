@@ -21,7 +21,7 @@ export function LocalityCard({ locality }: { locality: Locality }) {
       </div>
       <div className="mt-3">
         <p className="text-sm font-extrabold text-ink">{locality.name}</p>
-        <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{locality.description}</p>
+        <p className="mt-0.5 text-xs leading-relaxed text-muted">{locality.description}</p>
       </div>
     </Link>
   )

@@ -138,7 +138,7 @@ export function Professionals() {
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
               Filtros
               {hasFilters ? (
-                <span className="grid h-5 min-w-5 place-items-center rounded-full bg-ocean px-1 text-[10px] text-white">
+                <span className="grid h-5 min-w-5 place-items-center rounded-full bg-ocean px-1 text-xs text-white">
                   {activeCount}
                 </span>
               ) : null}
@@ -214,7 +214,7 @@ export function Professionals() {
 
         {hasFilters ? (
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-muted">
+            <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-[0.12em] text-muted">
               <Filter className="h-3 w-3" aria-hidden="true" />
               Filtros ativos
             </span>

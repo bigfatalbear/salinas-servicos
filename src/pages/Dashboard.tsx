@@ -185,7 +185,7 @@ export function Dashboard() {
           <p className="display mt-3 text-2xl font-bold text-deep">
             {formatNumber(profile.recommendations)}
           </p>
-          <p className="text-[11px] font-semibold text-deep/45">Recomendações</p>
+          <p className="text-xs font-semibold text-deep/45">Recomendações</p>
         </div>
         <div className="card p-4 sm:p-5">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-coral/10 text-coral">
@@ -194,7 +194,7 @@ export function Dashboard() {
           <p className="display mt-3 text-2xl font-bold text-deep">
             {formatNumber(profile.whatsapp_clicks)}
           </p>
-          <p className="text-[11px] font-semibold text-deep/45">Cliques no WhatsApp</p>
+          <p className="text-xs font-semibold text-deep/45">Cliques no WhatsApp</p>
         </div>
         <div className="card col-span-2 p-4 sm:col-span-1 sm:p-5">
           <span
@@ -208,7 +208,7 @@ export function Dashboard() {
           <p className="display mt-3 text-2xl font-bold text-deep">
             {profile.is_featured ? 'Destaque' : 'Padrão'}
           </p>
-          <p className="text-[11px] font-semibold text-deep/45">
+          <p className="text-xs font-semibold text-deep/45">
             {profile.is_featured ? 'Seu perfil está em evidência' : 'Curadoria do mês'}
           </p>
         </div>
@@ -272,7 +272,7 @@ export function Dashboard() {
               <h2 className="display text-xl font-bold text-deep">Informações do perfil</h2>
               <p className="mt-1 text-xs text-deep/50">Mantenha os dados atualizados.</p>
             </div>
-            <span className="hidden rounded-full bg-sand px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-deep/40 sm:inline">
+            <span className="hidden rounded-full bg-sand px-3 py-1 text-xs font-bold uppercase tracking-wider text-deep/40 sm:inline">
               {profile.category?.name || 'Sem categoria'}
             </span>
           </div>

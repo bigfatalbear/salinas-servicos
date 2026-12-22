@@ -61,7 +61,7 @@ export function MapPreview() {
 
           <div className="relative flex h-full min-h-72 flex-col justify-between">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-sun backdrop-blur">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-sun backdrop-blur">
                 <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                 Território local
               </span>
@@ -92,7 +92,7 @@ export function MapPreview() {
                   <span className="block truncate text-xs font-extrabold text-ink">
                     {locality.name}
                   </span>
-                  <span className="block truncate text-[10px] text-muted">
+                  <span className="block truncate text-xs text-muted">
                     {locality.description}
                   </span>
                 </span>

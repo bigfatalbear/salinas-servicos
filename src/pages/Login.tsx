@@ -155,7 +155,7 @@ export function Login() {
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border-[28px] border-gold/15" />
           <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-ocean/25 blur-2xl" />
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-gold">
               <Store className="h-3.5 w-3.5" />
               Para profissionais
             </span>
@@ -444,7 +444,7 @@ export function Login() {
             ) : null}
           </div>
 
-          <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-muted">
+          <div className="mt-5 flex items-center justify-center gap-1.5 text-xs text-muted">
             <CategoryIcon name="sparkles" className="h-3.5 w-3.5 text-ocean" />
             Feito para profissionais de Salinas da Margarida
           </div>

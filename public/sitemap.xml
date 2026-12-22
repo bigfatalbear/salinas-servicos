@@ -2,43 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/categorias</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/comercios</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/turismo</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/sobre</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/divulgue</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -673,6 +673,41 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/sede</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/encarnacao</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/conceicao-de-salinas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/cairu</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/dende</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/barra-do-paraguacu</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/costureiras-modas-e-confeccoes</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -778,41 +813,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/sede</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/encarnacao</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/conceicao-de-salinas</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/cairu</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/dende</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/servicos/outros-servicos/barra-do-paraguacu</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/localidades/sede</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -844,71 +844,85 @@
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/1c57aeb4-5184-415c-9599-8eec807b1ace</loc>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/d96d045c-edce-44e8-b4b8-929f3633161c</loc>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/38758535-69da-4060-8a36-4e5f0f55c605</loc>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/ba145404-8029-4122-91a7-3d2bede9e0c4</loc>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/95014ca4-73ce-48e0-8aac-5557a4d39a31</loc>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/deef1d46-c830-4bea-99b1-4e2a2e367f48</loc>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/6f9e8219-6f4f-47bb-a708-58923224a38b</loc>
+    <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/0e299bf5-3848-404d-bac3-e52e2aabe2b7</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/781439aa-72a9-4f48-bf71-9f2ae35a0959</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/ed996719-023a-4723-8938-9ae3eedc6dfd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/9664b9c6-2dd7-45be-9d9a-d2b7ad403196</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/e1adfe34-804b-49f2-a64f-25073fc0af2d</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/1218fcfc-d50a-42ad-9319-57cff3d26c1e</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/781439aa-72a9-4f48-bf71-9f2ae35a0959</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/ed996719-023a-4723-8938-9ae3eedc6dfd</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/9664b9c6-2dd7-45be-9d9a-d2b7ad403196</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/e1adfe34-804b-49f2-a64f-25073fc0af2d</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bigfatalbear.github.io/salinas-servicos/profissionais/a7f2ff70-2f56-404f-8437-5d7d7f12e425</loc>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

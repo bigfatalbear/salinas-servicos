@@ -8,7 +8,7 @@
     "sitemap": "node scripts/generate-sitemap.mjs",
     "instagram:generate": "node scripts/instagram/generate.mjs",
     "instagram:publish": "node scripts/instagram/publish.mjs",
-    "prebuild": "npm run sitemap",
+    "prebuild": "npm run sitemap && node scripts/generate-og-image.mjs",
     "build": "tsc -b && vite build",
     "build:pages": "cross-env VITE_BASE=/salinas-servicos/ npm run build",
     "postbuild": "node scripts/generate-static-routes.mjs",

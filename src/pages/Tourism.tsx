@@ -237,7 +237,7 @@ export function Tourism() {
                   <open.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ocean">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-ocean">
                     Turismo e nossa terra
                   </p>
                   <h2

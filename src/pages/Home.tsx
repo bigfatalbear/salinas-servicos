@@ -34,12 +34,12 @@ import { SalinasBanner } from '../components/SalinasBanner'
 import { SearchBar } from '../components/SearchBar'
 import { SectionHeading } from '../components/SectionHeading'
 import { ShareButton } from '../components/ShareButton'
+import { isDemoProfessional } from '../lib/utils'
 
 export function Home() {
   const navigate = useNavigate()
   const { toast } = useToast()
   const [categories, setCategories] = useState<Category[]>([])
-  const [featured, setFeatured] = useState<Professional[]>([])
   const [professionals, setProfessionals] = useState<Professional[]>([])
   const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
@@ -75,15 +75,10 @@ export function Home() {
 
   useEffect(() => {
     let active = true
-    Promise.all([
-      fetchCategories(),
-      fetchProfessionals({ featuredOnly: true, limit: 3 }),
-      fetchProfessionals(),
-    ])
-      .then(([nextCategories, nextFeatured, nextProfessionals]) => {
+    Promise.all([fetchCategories(), fetchProfessionals()])
+      .then(([nextCategories, nextProfessionals]) => {
         if (!active) return
         setCategories(nextCategories)
-        setFeatured(nextFeatured)
         setProfessionals(nextProfessionals)
       })
       .finally(() => {
@@ -116,7 +111,20 @@ export function Home() {
     navigate(`/profissionais${params.size ? `?${params.toString()}` : ''}`)
   }
 
-  const highlightProfessionals = featured.length ? featured : professionals.slice(0, 3)
+  // Destaque só com perfil real: demo do seed continua listado, mas não
+  // entra em evidência nem recebe selo. Sem real em destaque, usa os
+  // primeiros reais (a lista já vem ordenada por destaque/recomendação).
+  const realProfessionals = professionals.filter((item) => !isDemoProfessional(item))
+  const highlightProfessionals = (
+    realProfessionals.some((item) => item.is_featured)
+      ? realProfessionals.filter((item) => item.is_featured)
+      : realProfessionals
+  ).slice(0, 3)
+  const highlightIds = new Set(highlightProfessionals.map((item) => item.id))
+  const moreProfessionals = professionals
+    .filter((item) => !highlightIds.has(item.id))
+    .sort((a, b) => Number(isDemoProfessional(a)) - Number(isDemoProfessional(b)))
+    .slice(0, 4)
 
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>()
@@ -212,35 +220,9 @@ export function Home() {
             </button>
           </div>
         </div>
-        <div className="container-wide pt-7 sm:pt-9">
-          <SectionHeading
-            eyebrow="Encontre por serviço"
-            title="O que você precisa hoje?"
-            description="Escolha uma categoria e veja quem está disponível em Salinas e nos distritos."
-            action={
-              <Link to="/categorias" className="btn btn-soft">
-                Ver categorias
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            }
-          />
-          {loading ? (
-            <Loading label="Carregando categorias..." />
-          ) : (
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-              {categories.map((item) => (
-                <CategoryCard
-                  key={item.id}
-                  category={item}
-                  count={categoryCounts.get(item.id) ?? 0}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="container-wide grid gap-10 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:pb-20">
+        <div className="container-wide grid gap-10 pb-10 pt-8 sm:pt-12 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:pb-14">
           <div className="animate-fade-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-ocean/15 bg-surface/75 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-ocean backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full border border-ocean/15 bg-surface/75 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-ocean backdrop-blur">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               {CITY}
             </span>
@@ -284,7 +266,7 @@ export function Home() {
                 onLocalityChange={setLocality}
                 onSubmit={handleSearch}
               />
-              <p className="mt-2 px-1 text-[11px] font-semibold leading-relaxed text-muted">
+              <p className="mt-2 px-1 text-xs font-semibold leading-relaxed text-muted">
                 Busque por serviço, sinônimo ou bairro: unha, cftv, mudança, faxina, bebida, festa.
               </p>
             </div>
@@ -299,7 +281,7 @@ export function Home() {
                     </span>
                     <div>
                       <p className="text-xs font-extrabold text-ink">{item.label}</p>
-                      <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{item.text}</p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.text}</p>
                     </div>
                   </div>
                 )
@@ -316,6 +298,32 @@ export function Home() {
 
           </div>
         </div>
+        <div className="container-wide pb-12 pt-2 sm:pb-16">
+          <SectionHeading
+            eyebrow="Encontre por serviço"
+            title="O que você precisa hoje?"
+            description="Escolha uma categoria e veja quem está disponível em Salinas e nos distritos."
+            action={
+              <Link to="/categorias" className="btn btn-soft">
+                Ver categorias
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            }
+          />
+          {loading ? (
+            <Loading label="Carregando categorias..." />
+          ) : (
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {categories.slice(0, 10).map((item) => (
+                <CategoryCard
+                  key={item.id}
+                  category={item}
+                  count={categoryCounts.get(item.id) ?? 0}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
       <section className="border-y border-line bg-surface/55">
@@ -328,7 +336,7 @@ export function Home() {
             <p className="display text-2xl font-extrabold text-ink transition group-hover:text-ocean sm:text-3xl">
               {loading ? '—' : categories.length}
             </p>
-            <p className="mt-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted transition group-hover:text-ocean sm:text-xs">
+            <p className="mt-0.5 text-xs font-extrabold uppercase tracking-[0.12em] text-muted transition group-hover:text-ocean sm:text-xs">
               Categorias
             </p>
           </Link>
@@ -340,7 +348,7 @@ export function Home() {
             <p className="display text-2xl font-extrabold text-ink transition group-hover:text-ocean sm:text-3xl">
               {loading ? '—' : professionals.length}
             </p>
-            <p className="mt-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted transition group-hover:text-ocean sm:text-xs">
+            <p className="mt-0.5 text-xs font-extrabold uppercase tracking-[0.12em] text-muted transition group-hover:text-ocean sm:text-xs">
               Profissionais
             </p>
           </Link>
@@ -352,7 +360,7 @@ export function Home() {
             <p className="display text-2xl font-extrabold text-ink transition group-hover:text-ocean sm:text-3xl">
               {LOCALITIES.length}
             </p>
-            <p className="mt-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted transition group-hover:text-ocean sm:text-xs">
+            <p className="mt-0.5 text-xs font-extrabold uppercase tracking-[0.12em] text-muted transition group-hover:text-ocean sm:text-xs">
               Localidades
             </p>
           </a>
@@ -384,6 +392,29 @@ export function Home() {
             <EmptyProfessionals />
           </div>
         )}
+      </section>
+
+      <section className="container-wide pt-8">
+        <a
+          href={CONTACT_WHATSAPP_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="flex flex-col items-center justify-between gap-3 rounded-[2rem] border border-ocean/25 bg-ocean/10 p-6 text-center transition hover:bg-ocean/15 sm:flex-row sm:text-left"
+        >
+          <span>
+            <span className="display block text-xl font-extrabold text-ink">
+              Não achou quem você procura?
+            </span>
+            <span className="mt-1 block text-sm text-muted">
+              Fala com a gente no WhatsApp {CONTACT_WHATSAPP_DISPLAY} que ajudamos a encontrar —
+              ou a anunciar seu serviço.
+            </span>
+          </span>
+          <span className="btn btn-primary shrink-0">
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Chamar no WhatsApp
+          </span>
+        </a>
       </section>
 
       <section id="localidades" className="container-wide scroll-mt-24 pt-14 sm:pt-20">
@@ -426,7 +457,7 @@ export function Home() {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="mt-3 text-xs font-extrabold text-ink">{item.title}</span>
-                <span className="mt-1 hidden text-[10px] leading-relaxed text-muted sm:block">
+                <span className="mt-1 hidden text-xs leading-relaxed text-muted sm:block">
                   {item.text}
                 </span>
               </Link>
@@ -440,7 +471,7 @@ export function Home() {
           <div className="absolute inset-0 pattern-salt opacity-10" />
           <div className="relative grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-center">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-sun">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-sun">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 Nossa terra
               </span>
@@ -505,9 +536,9 @@ export function Home() {
         />
         {loading ? (
           <Loading label="Carregando profissionais..." />
-        ) : professionals.length ? (
+        ) : moreProfessionals.length ? (
           <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {professionals.slice(0, 4).map((professional) => (
+            {moreProfessionals.map((professional) => (
               <ProfessionalCard key={professional.id} professional={professional} />
             ))}
           </div>
@@ -524,7 +555,7 @@ export function Home() {
       <section className="container-wide pt-14 sm:pt-20">
         <div className="grid gap-8 rounded-[2rem] bg-brand-deep p-7 text-white sm:p-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-sun">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-sun">
               <Users className="h-3.5 w-3.5" aria-hidden="true" />
               Para profissionais
             </span>
@@ -555,7 +586,7 @@ export function Home() {
               <div key={step.number} className="rounded-2xl border border-white/10 bg-white/5 p-4">
                 <span className="display text-2xl font-extrabold text-sun">{step.number}</span>
                 <p className="mt-3 text-sm font-extrabold">{step.title}</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-white/50">{step.text}</p>
+                <p className="mt-1 text-xs leading-relaxed text-white/50">{step.text}</p>
               </div>
             ))}
           </div>
@@ -590,7 +621,18 @@ export function Home() {
       <p className="container-wide mt-8 flex items-center justify-center gap-1.5 text-center text-xs text-muted">
         <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
         {professionals.length ? (
-          <>{professionals.length} perfis carregados nesta visita.</>
+          <>
+            {professionals.length} perfis carregados nesta visita. Precisa de ajuda?{' '}
+            <a
+              href={CONTACT_WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="font-bold text-ocean underline-offset-2 hover:underline"
+            >
+              WhatsApp {CONTACT_WHATSAPP_DISPLAY}
+            </a>
+            .
+          </>
         ) : (
           <>
             Perfis em atualização. Fale com a gente no{' '}

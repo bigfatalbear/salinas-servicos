@@ -306,7 +306,7 @@ export function Admin() {
                     {formatNumber(professional.whatsapp_clicks)}
                   </span>
                   <div className="flex items-center gap-4 border-l border-[var(--line)] pl-4">
-                    <label className="flex items-center gap-2 text-[11px] font-bold text-deep/55">
+                    <label className="flex items-center gap-2 text-xs font-bold text-deep/55">
                       Ativo
                       <Toggle
                         checked={professional.is_active}
@@ -315,7 +315,7 @@ export function Admin() {
                         label={`Ativar ${professional.business_name}`}
                       />
                     </label>
-                    <label className="flex items-center gap-2 text-[11px] font-bold text-deep/55">
+                    <label className="flex items-center gap-2 text-xs font-bold text-deep/55">
                       Destaque
                       <Toggle
                         checked={professional.is_featured}
@@ -361,7 +361,7 @@ export function Admin() {
                     </span>
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-deep">{category.name}</p>
-                      <p className="text-[10px] font-medium text-deep/35">
+                      <p className="text-xs font-medium text-deep/35">
                         {category.slug} · ordem {category.sort_order}
                       </p>
                     </div>
@@ -461,7 +461,7 @@ export function Admin() {
                     <p className="mt-1 text-xs leading-relaxed text-deep/50">
                       {flag.description ?? 'Sem descrição.'}
                     </p>
-                    <p className="mt-1.5 font-mono text-[10px] text-deep/30">{flag.key}</p>
+                    <p className="mt-1.5 font-mono text-xs text-deep/30">{flag.key}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     {busyFlag === flag.key ? (
@@ -558,7 +558,7 @@ function StatCard({
         <Icon className="h-4 w-4" />
       </span>
       <p className="display mt-3 text-2xl font-bold text-deep">{formatNumber(value)}</p>
-      <p className="text-[11px] font-semibold text-deep/45">{label}</p>
+      <p className="text-xs font-semibold text-deep/45">{label}</p>
     </div>
   )
 }

@@ -122,7 +122,7 @@ export function LocalDiscoveryScene({ className }: { className?: string }) {
                 <Waves className="h-3.5 w-3.5" />
               </span>
               <div className="min-w-0">
-                <p className="truncate text-[10px] font-extrabold text-ink sm:text-[11px]">
+                <p className="truncate text-xs font-extrabold text-ink sm:text-xs">
                   Salinas Serviços
                 </p>
                 <p className="flex items-center gap-0.5 text-[7px] text-muted sm:text-[8px]">
@@ -138,7 +138,7 @@ export function LocalDiscoveryScene({ className }: { className?: string }) {
 
           <div
             aria-hidden="true"
-            className="mt-2 flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1.5 text-[9px] text-muted sm:text-[10px]"
+            className="mt-2 flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1.5 text-[9px] text-muted sm:text-xs"
           >
             <Search className="h-3 w-3 shrink-0 text-ocean" />
             O que você precisa?
@@ -171,7 +171,7 @@ export function LocalDiscoveryScene({ className }: { className?: string }) {
                   {card.initials}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[9px] font-extrabold text-ink sm:text-[10px]">
+                  <p className="truncate text-[9px] font-extrabold text-ink sm:text-xs">
                     {card.name}
                   </p>
                   <p className="flex items-center gap-0.5 truncate text-[7px] text-muted sm:text-[8px]">

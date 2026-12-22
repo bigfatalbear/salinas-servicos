@@ -1,4 +1,17 @@
 import { FAVORITES_KEY, VOTER_KEY } from '../config'
+import type { Professional } from './types'
+
+/**
+ * Perfil de demonstração do seed: foto em `images/demo/` ou telefone
+ * fictício 99999-000x. Não apagar o dado — só não destacar como real.
+ */
+export function isDemoProfessional(
+  professional: Pick<Professional, 'photo_1_url' | 'photo_2_url' | 'whatsapp'>,
+) {
+  const photos = `${professional.photo_1_url ?? ''} ${professional.photo_2_url ?? ''}`
+  if (photos.includes('images/demo/')) return true
+  return /99999000\d$/.test(onlyDigits(professional.whatsapp ?? ''))
+}
 
 export function cn(...values: Array<string | false | null | undefined>) {
   return values.filter(Boolean).join(' ')

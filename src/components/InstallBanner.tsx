@@ -93,7 +93,7 @@ export function InstallBanner() {
           <p className="truncate text-sm font-extrabold leading-tight">
             Instale o Salinas Serviços
           </p>
-          <p className="truncate text-[11px] leading-tight text-white/65">
+          <p className="truncate text-xs leading-tight text-white/65">
             Acesso rápido na tela inicial, sem baixar da loja.
           </p>
         </div>
@@ -119,7 +119,7 @@ export function InstallBanner() {
 
       {showHelp && !promptEvent ? (
         <div className="container-wide pb-3">
-          <p className="rounded-xl bg-white/10 px-3 py-2 text-[11px] leading-relaxed text-white/80">
+          <p className="rounded-xl bg-white/10 px-3 py-2 text-xs leading-relaxed text-white/80">
             {isIos() ? (
               <>
                 <Share className="mr-1 inline h-3.5 w-3.5 text-sun" aria-hidden="true" />

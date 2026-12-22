@@ -277,7 +277,7 @@ export function ProfessionalDetail() {
                     className="h-full w-full object-cover"
                   />
                   {professional.is_featured ? (
-                    <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wide text-brand-deep shadow">
+                    <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-brand-deep shadow">
                       <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                       Destaque do mês
                     </span>
@@ -390,7 +390,7 @@ export function ProfessionalDetail() {
             <h2 className="display text-xl font-extrabold text-ink">Informações</h2>
             <dl className="mt-4 space-y-4 text-sm">
               <div>
-                <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted">
+                <dt className="text-xs font-extrabold uppercase tracking-[0.12em] text-muted">
                   Categoria
                 </dt>
                 <dd className="mt-1 flex items-center gap-2 font-bold text-ink">
@@ -402,7 +402,7 @@ export function ProfessionalDetail() {
                 </dd>
               </div>
               <div>
-                <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted">
+                <dt className="text-xs font-extrabold uppercase tracking-[0.12em] text-muted">
                   WhatsApp
                 </dt>
                 <dd className="mt-1 font-bold text-ink">
@@ -410,7 +410,7 @@ export function ProfessionalDetail() {
                 </dd>
               </div>
               <div>
-                <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted">
+                <dt className="text-xs font-extrabold uppercase tracking-[0.12em] text-muted">
                   Atendimento
                 </dt>
                 <dd className="mt-1 font-bold text-ink">
@@ -419,7 +419,7 @@ export function ProfessionalDetail() {
               </div>
               {professional.address ? (
                 <div>
-                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted">
+                  <dt className="text-xs font-extrabold uppercase tracking-[0.12em] text-muted">
                     Endereço
                   </dt>
                   <dd className="mt-1 leading-relaxed text-ink/70">{professional.address}</dd>

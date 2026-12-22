@@ -209,7 +209,7 @@ export function LocalLanding() {
       </nav>
 
       <header className="mt-5 max-w-3xl">
-        <span className="inline-flex items-center gap-2 rounded-full border border-ocean/15 bg-surface/75 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-ocean">
+        <span className="inline-flex items-center gap-2 rounded-full border border-ocean/15 bg-surface/75 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-ocean">
           <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
           {locality ? `${locality.description} · ${CITY_NAME}` : CITY_NAME}
         </span>
@@ -221,7 +221,7 @@ export function LocalLanding() {
         </p>
         {specialties.length ? (
           <div className="mt-5">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ocean">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-ocean">
               Esta categoria também inclui
             </p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -349,7 +349,7 @@ export function LocalLanding() {
       <section className="pt-12">
         <div className="flex flex-col items-start justify-between gap-4 rounded-[2rem] bg-brand-deep p-7 text-white sm:flex-row sm:items-center">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-sun">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-sun">
               Para profissionais
             </p>
             <h2 className="display mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">

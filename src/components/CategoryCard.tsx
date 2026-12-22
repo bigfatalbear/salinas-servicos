@@ -159,7 +159,7 @@ export function CategoryCard({
         {specialties.length ? (
           <p
             title={specialties.join(', ')}
-            className="mt-1 line-clamp-2 text-[11px] font-semibold leading-snug text-brand-deep/55 sm:text-xs"
+            className="mt-1 line-clamp-2 text-xs font-semibold leading-snug text-brand-deep/55 sm:text-xs"
           >
             {specialties.slice(0, 4).join(' · ')}
             {specialties.length > 4 ? ' e mais' : ''}

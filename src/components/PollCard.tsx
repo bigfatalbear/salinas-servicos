@@ -47,7 +47,7 @@ export function PollCard() {
     <section className="card overflow-hidden">
       <div className="grid gap-0 md:grid-cols-[1fr_1.15fr]">
         <div className="bg-brand-deep p-6 text-white sm:p-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-gold">
             <Vote className="h-3.5 w-3.5" />
             Enquete rápida
           </span>
@@ -120,13 +120,13 @@ export function PollCard() {
                   {busy ? (
                     <Loader2 className="h-4 w-4 animate-spin text-ocean" />
                   ) : (
-                    <span className="grid h-6 w-6 place-items-center rounded-full border border-line text-[10px] text-ink/35">
+                    <span className="grid h-6 w-6 place-items-center rounded-full border border-line text-xs text-ink/35">
                       +
                     </span>
                   )}
                 </button>
               ))}
-              <p className="pt-1 text-[11px] leading-relaxed text-ink/40">
+              <p className="pt-1 text-xs leading-relaxed text-ink/40">
                 É rápido, anônimo e você pode votar apenas uma vez neste dispositivo.
               </p>
             </div>

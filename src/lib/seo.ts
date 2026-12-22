@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
-import { APP_NAME, SITE_URL } from '../config'
+import { APP_NAME, CITY_NAME, SITE_URL } from '../config'
+
+const CITY_ALT = CITY_NAME
 
 type JsonLdObject = Record<string, unknown>
 
@@ -67,7 +69,7 @@ export function useSeo({
 }: SeoOptions) {
   const fullTitle = title.includes(APP_NAME) ? title : `${title} — ${APP_NAME}`
   const url = absoluteUrl(path)
-  const imageUrl = image ? absoluteUrl(image) : absoluteUrl('/pwa-512.png')
+  const imageUrl = image ? absoluteUrl(image) : absoluteUrl('/og-image.jpg')
   const jsonLdKey = jsonLd ? JSON.stringify(jsonLd) : ''
 
   useEffect(() => {
@@ -78,6 +80,11 @@ export function useSeo({
     setMeta('property', 'og:url', url)
     setMeta('property', 'og:type', type)
     setMeta('property', 'og:image', imageUrl)
+    setMeta('property', 'og:image:alt', `${APP_NAME} — ${CITY_ALT}`)
+    if (!image) {
+      setMeta('property', 'og:image:width', '1200')
+      setMeta('property', 'og:image:height', '630')
+    }
     setMeta('name', 'twitter:title', fullTitle)
     setMeta('name', 'twitter:description', description)
     setMeta('name', 'twitter:image', imageUrl)
@@ -92,7 +99,7 @@ export function useSeo({
     return () => {
       clearJsonLd()
     }
-  }, [fullTitle, description, url, imageUrl, type, jsonLdKey])
+  }, [fullTitle, description, url, image, imageUrl, type, jsonLdKey])
 }
 
 export function breadcrumb(items: Array<{ name: string; path: string }>): JsonLdObject {

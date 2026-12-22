@@ -142,7 +142,7 @@ img {
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em];
+    @apply inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.18em];
     color: var(--accent);
   }
 
@@ -271,7 +271,7 @@ img {
   }
 
   .field-label {
-    @apply mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.12em];
+    @apply mb-1.5 block text-xs font-extrabold uppercase tracking-[0.12em];
     color: var(--muted);
   }
 

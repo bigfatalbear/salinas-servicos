@@ -4,7 +4,7 @@ import { Heart, MapPin, MessageCircle, Star, ThumbsUp } from 'lucide-react'
 import { WHATSAPP_MESSAGE } from '../config'
 import { registerWhatsAppClick } from '../lib/store'
 import type { Professional } from '../lib/types'
-import { cn, formatNumber, imageUrl, initials, truncate, whatsappUrl } from '../lib/utils'
+import { cn, formatNumber, imageUrl, initials, isDemoProfessional, truncate, whatsappUrl } from '../lib/utils'
 import { CategoryIcon } from './CategoryIcon'
 import { useFavorites } from '../hooks/useFavorites'
 
@@ -44,14 +44,14 @@ export function ProfessionalCard({ professional }: { professional: Professional 
         </Link>
 
         <div className="absolute left-3 top-3 flex max-w-[calc(100%-4rem)] flex-wrap gap-2">
-          {professional.is_featured ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-brand-deep shadow-sm">
+          {professional.is_featured && !isDemoProfessional(professional) ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide text-brand-deep shadow-sm">
               <Star className="h-3 w-3 fill-current" aria-hidden="true" />
               Destaque
             </span>
           ) : null}
           {professional.category ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-surface/90 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-ink shadow-sm backdrop-blur">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface/90 px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide text-ink shadow-sm backdrop-blur">
               <CategoryIcon name={professional.category.icon} className="h-3 w-3" />
               {professional.category.name}
             </span>
@@ -64,7 +64,7 @@ export function ProfessionalCard({ professional }: { professional: Professional 
           aria-label={favorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
           aria-pressed={favorite}
           className={cn(
-            'absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full shadow-sm backdrop-blur transition',
+            'absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full shadow-sm backdrop-blur transition',
             favorite
               ? 'bg-coral text-white'
               : 'bg-surface/90 text-ink hover:bg-surface hover:text-coral',

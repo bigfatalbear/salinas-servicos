@@ -52,7 +52,7 @@ export function Logo({ compact = false, className }: { compact?: boolean; classN
         <span className="display block truncate text-[1.05rem] font-extrabold tracking-tight text-deep sm:text-lg">
           {APP_NAME}
         </span>
-        <span className="hidden truncate text-[10px] font-bold uppercase tracking-[0.14em] text-tide sm:block">
+        <span className="hidden truncate text-xs font-bold uppercase tracking-[0.14em] text-tide sm:block">
           {APP_TAGLINE}
         </span>
       </span>

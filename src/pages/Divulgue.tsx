@@ -176,7 +176,7 @@ export function Divulgue() {
       <div className="mt-8 grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
         <div className="card print-poster overflow-hidden">
           <div className="bg-brand-deep p-6 text-white sm:p-8">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-sun">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sun">
               {APP_NAME}
             </p>
             <p className="display mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">

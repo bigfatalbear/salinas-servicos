@@ -1,6 +1,14 @@
 import { Link } from 'react-router-dom'
-import { Heart, MapPin } from 'lucide-react'
-import { APP_NAME, APP_TAGLINE, CITY, OFFICIAL_SOURCE, REGION } from '../config'
+import { Heart, MapPin, MessageCircle } from 'lucide-react'
+import {
+  APP_NAME,
+  APP_TAGLINE,
+  CITY,
+  CONTACT_WHATSAPP_DISPLAY,
+  CONTACT_WHATSAPP_URL,
+  OFFICIAL_SOURCE,
+  REGION,
+} from '../config'
 import { NAV_LINKS } from '../data/site'
 import { InstallPrompt } from './InstallPrompt'
 import { Logo } from './Logo'
@@ -21,10 +29,19 @@ export function Footer() {
               <InstallPrompt />
               <ShareButton label="Compartilhar" />
             </div>
+            <a
+              href={CONTACT_WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary mt-4"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Não achou? WhatsApp {CONTACT_WHATSAPP_DISPLAY}
+            </a>
           </div>
 
           <div>
-            <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.16em] text-muted">
+            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.16em] text-muted">
               Explore
             </p>
             <ul className="space-y-2.5 text-sm font-semibold text-ink/65">
@@ -39,7 +56,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.16em] text-muted">
+            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.16em] text-muted">
               Para você
             </p>
             <ul className="space-y-2.5 text-sm font-semibold text-ink/65">
@@ -72,7 +89,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.16em] text-muted">
+            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.16em] text-muted">
               Nossa terra
             </p>
             <p className="flex items-start gap-2 text-sm leading-relaxed text-ink/65">

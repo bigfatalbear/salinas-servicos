@@ -86,7 +86,7 @@ export function PhotoUploader({
               <ImagePlus className="h-5 w-5" />
             </span>
             <span className="text-xs font-semibold">Enviar foto</span>
-            <span className="text-[10px] leading-tight text-muted">JPG ou PNG · até 8 MB</span>
+            <span className="text-xs leading-tight text-muted">JPG ou PNG · até 8 MB</span>
           </button>
         )}
 

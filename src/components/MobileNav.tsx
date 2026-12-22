@@ -27,7 +27,7 @@ export function MobileNav() {
             end={item.end}
             className={({ isActive }) =>
               cn(
-                'flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 text-[10px] font-bold transition',
+                'flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 text-xs font-bold transition',
                 isActive
                   ? 'bg-ocean/10 text-ocean'
                   : 'text-muted hover:bg-surface-2 hover:text-ink',
@@ -42,7 +42,7 @@ export function MobileNav() {
 
       <Link
         to="/entrar?modo=cadastro"
-        className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 text-[10px] font-bold text-muted transition hover:bg-surface-2 hover:text-ink"
+        className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 text-xs font-bold text-muted transition hover:bg-surface-2 hover:text-ink"
       >
         <span className="grid h-6 w-6 place-items-center rounded-full bg-ocean text-white shadow-sm">
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -54,7 +54,7 @@ export function MobileNav() {
         to={profileTo}
         className={({ isActive }) =>
           cn(
-            'flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 text-[10px] font-bold transition',
+            'flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 text-xs font-bold transition',
             isActive
               ? 'bg-ocean/10 text-ocean'
               : 'text-muted hover:bg-surface-2 hover:text-ink',
