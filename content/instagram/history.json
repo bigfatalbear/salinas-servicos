@@ -89,6 +89,12 @@
       "type": "servico",
       "slug": "passeios",
       "image": "content/instagram/2026-12-21-servico-passeios.jpg"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "dica",
+      "slug": "como-escolher-profissional",
+      "image": "content/instagram/2026-12-23-dica-como-escolher-profissional.jpg"
     }
   ]
 }
